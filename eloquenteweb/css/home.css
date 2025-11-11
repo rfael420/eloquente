@@ -185,19 +185,19 @@ body {
 
 /* Service Background Images */
 .slide-1 {
-    background-image: linear-gradient(rgba(139, 26, 26, 0.3), rgba(139, 26, 26, 0.3)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600"><rect fill="%23F8E7D8" width="1200" height="600"/><text x="50%25" y="50%25" font-size="60" fill="%236B1010" text-anchor="middle" dominant-baseline="middle">Corporate Events</text></svg>');
+    background-image: linear-gradient(rgba(139, 26, 26, 0.35), rgba(139, 26, 26, 0.35)), url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1600&auto=format&fit=crop');
 }
 
 .slide-2 {
-    background-image: linear-gradient(rgba(139, 26, 26, 0.3), rgba(139, 26, 26, 0.3)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600"><rect fill="%23F8E7D8" width="1200" height="600"/><text x="50%25" y="50%25" font-size="60" fill="%236B1010" text-anchor="middle" dominant-baseline="middle">Wedding Catering</text></svg>');
+    background-image: linear-gradient(rgba(139, 26, 26, 0.35), rgba(139, 26, 26, 0.35)), url('https://images.unsplash.com/photo-1464347744102-11db6282f854?q=80&w=1600&auto=format&fit=crop');
 }
 
 .slide-3 {
-    background-image: linear-gradient(rgba(139, 26, 26, 0.3), rgba(139, 26, 26, 0.3)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600"><rect fill="%23F8E7D8" width="1200" height="600"/><text x="50%25" y="50%25" font-size="60" fill="%236B1010" text-anchor="middle" dominant-baseline="middle">Private Parties</text></svg>');
+    background-image: linear-gradient(rgba(139, 26, 26, 0.35), rgba(139, 26, 26, 0.35)), url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1600&auto=format&fit=crop');
 }
 
 .slide-4 {
-    background-image: linear-gradient(rgba(139, 26, 26, 0.3), rgba(139, 26, 26, 0.3)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600"><rect fill="%23F8E7D8" width="1200" height="600"/><text x="50%25" y="50%25" font-size="60" fill="%236B1010" text-anchor="middle" dominant-baseline="middle">Buffet Service</text></svg>');
+    background-image: linear-gradient(rgba(139, 26, 26, 0.35), rgba(139, 26, 26, 0.35)), url('https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=1600&auto=format&fit=crop');
 }
 
 /* Carousel Controls */
