@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Eloquente Catering Services</title>
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/contact.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <nav>
+            <a href="home.html" class="logo">Eloquente Catering</a>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="book.html">Book</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="contact-hero">
+        <div class="hero-content">
+            <h1>Get in Touch</h1>
+            <p class="hero-subtitle">We'd love to hear from you and help make your event unforgettable</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-wrapper">
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <div class="section-header">
+                        <h2>Contact Information</h2>
+                        <div class="underline"></div>
+                    </div>
+                    
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <div class="info-icon">📍</div>
+                            <h3>Address</h3>
+                            <p>Visit us at our location</p>
+                            <a href="https://maps.app.goo.gl/BRnLkWQwbH3qMGid7" target="_blank" rel="noopener noreferrer" class="info-link">View on Google Maps</a>
+                        </div>
+                        
+                        <div class="info-card">
+                            <div class="info-icon">📞</div>
+                            <h3>Phone</h3>
+                            <p>Call us for inquiries</p>
+                            <a href="tel:+1234567890" class="info-link">+1 (234) 567-8900</a>
+                        </div>
+                        
+                        <div class="info-card">
+                            <div class="info-icon">✉️</div>
+                            <h3>Email</h3>
+                            <p>Send us a message</p>
+                            <a href="mailto:info@eloquentecatering.com" class="info-link">info@eloquentecatering.com</a>
+                        </div>
+                        
+                        <div class="info-card">
+                            <div class="info-icon">🕒</div>
+                            <h3>Business Hours</h3>
+                            <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                            <p>Saturday: 10:00 AM - 4:00 PM</p>
+                            <p>Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-wrapper">
+                    <div class="section-header">
+                        <h2>Send us a Message</h2>
+                        <div class="underline"></div>
+                    </div>
+                    
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required placeholder="Your Name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+1 (234) 567-8900">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="event-type">Event Type *</label>
+                            <select id="event-type" name="event-type" required>
+                                <option value="">Select Event Type</option>
+                                <option value="corporate">Corporate Event</option>
+                                <option value="wedding">Wedding</option>
+                                <option value="private-party">Private Party</option>
+                                <option value="buffet">Buffet Service</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="event-date">Event Date</label>
+                            <input type="date" id="event-date" name="event-date">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="guests">Number of Guests</label>
+                            <input type="number" id="guests" name="guests" min="1" placeholder="Estimated number of guests">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Tell us about your event and any special requirements..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Find Us</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="map-wrapper">
+                <!-- Google Maps Embed -->
+                <!-- Note: To get the embed code, visit https://maps.app.goo.gl/BRnLkWQwbH3qMGid7, click "Share" > "Embed a map", and replace the iframe src below -->
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3860.509105348805!2d121.0574913!3d14.6270178!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b7bde9b10eb5%3A0xb00a18eb6f2502e4!2sEloquente%20Catering%20Services!5e0!3m2!1sen!2sph!4v1762786477641!5m2!1sen!2sph" 
+                        width="100%" 
+                        height="450" 
+                        style="border:0; border-radius: 15px;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Eloquente Catering Location"
+                        id="googleMap">
+                    </iframe>
+                    <div class="map-overlay">
+                        <a href="https://maps.app.goo.gl/BRnLkWQwbH3qMGid7" target="_blank" rel="noopener noreferrer" class="map-link-btn">
+                            <span>📍</span> View on Google Maps
+                        </a>
+                    </div>
+                </div>
+                <div class="map-instructions">
+                    <p><strong>Visit our location:</strong> <a href="https://maps.app.goo.gl/BRnLkWQwbH3qMGid7" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p>
+                    <!-- <p class="note">To update the embedded map, visit the link above, click "Share" → "Embed a map", and copy the iframe code.</p> -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Eloquente Catering Services. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/contact.js"></script>
+</body>
+</html>
+

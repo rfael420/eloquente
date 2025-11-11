@@ -1,0 +1,230 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #6B1010;
+    background: #F8E7D8;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.menu-hero {
+    background: linear-gradient(135deg, rgba(139, 26, 26, 0.9), rgba(139, 26, 26, 0.75)), url('https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+    color: white;
+    padding: 4rem 0;
+    text-align: center;
+}
+
+.menu-hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.menu-hero .subtitle {
+    color: #F8E7D8;
+    opacity: 0.95;
+}
+
+.section-header {
+    text-align: center;
+    margin: 3rem 0 2rem;
+}
+
+.section-header h2 {
+    color: #8B1A1A;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.underline {
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(to right, #8B1A1A, #F39C12);
+    margin: 0.5rem auto 0.75rem;
+    border-radius: 2px;
+}
+
+.section-subtitle {
+    color: #7a5e5e;
+}
+
+/* Best sellers */
+.best-sellers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+.best-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(139, 26, 26, 0.15);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.best-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(139, 26, 26, 0.25);
+}
+
+.best-image {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.best-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.best-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #8B1A1A;
+    font-weight: 700;
+}
+
+.best-badge {
+    background: #F39C12;
+    color: #fff;
+    border-radius: 20px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.best-desc {
+    color: #5c4444;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.tab-button {
+    background: #fff;
+    border: 2px solid #8B1A1A;
+    color: #8B1A1A;
+    padding: 0.6rem 1rem;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.tab-button:hover {
+    background: #8B1A1A;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.tab-button.active {
+    background: #F39C12;
+    border-color: #F39C12;
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(243, 156, 18, 0.35);
+}
+
+/* Menu grid */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.dish-card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 20px rgba(139, 26, 26, 0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dish-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(139, 26, 26, 0.22);
+}
+
+.dish-image {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.dish-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.dish-name {
+    font-weight: 800;
+    color: #8B1A1A;
+}
+
+.dish-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #7a5e5e;
+}
+
+.dish-category {
+    background: rgba(139, 26, 26, 0.1);
+    color: #8B1A1A;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.dish-desc {
+    color: #5c4444;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.footer {
+    background: #8B1A1A;
+    color: #fff;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.footer p {
+    margin: 0;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 1rem;
+    }
+}
+
+

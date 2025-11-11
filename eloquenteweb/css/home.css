@@ -1,0 +1,660 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #6B1010;
+    background-color: #F8E7D8;
+    overflow-x: hidden;
+}
+
+/* Hero Section with Carousel */
+.hero {
+    position: relative;
+    height: 600px;
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: translateX(100%) scale(0.8);
+    transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    will-change: transform, opacity;
+}
+
+.carousel-slide.prev {
+    transform: translateX(-100%) scale(0.8);
+    opacity: 0;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    z-index: 2;
+}
+
+.carousel-slide.next {
+    transform: translateX(100%) scale(0.8);
+    opacity: 0;
+}
+
+.carousel-slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(139, 26, 26, 0.4);
+    transition: background 0.8s ease;
+}
+
+.carousel-slide.active::before {
+    background: rgba(139, 26, 26, 0.5);
+}
+
+/* Active slide enhanced visibility */
+.carousel-slide.active {
+    z-index: 2;
+}
+
+.slide-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    max-width: 800px;
+    padding: 2rem;
+    opacity: 0;
+    transform: translateY(50px) scale(0.9);
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.carousel-slide.active .slide-content {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition-delay: 0.3s;
+}
+
+.slide-content h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 8px rgba(107, 16, 16, 0.9), 0 0 20px rgba(139, 26, 26, 0.5);
+    color: #FFFFFF;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.8s ease 0.4s;
+}
+
+.carousel-slide.active .slide-content h2 {
+    transform: translateY(0);
+    opacity: 1;
+    animation: slideInFromLeft 0.8s ease 0.4s forwards;
+}
+
+.slide-content p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    text-shadow: 1px 1px 4px rgba(107, 16, 16, 0.9);
+    color: #FFFFFF;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.8s ease 0.6s;
+}
+
+.carousel-slide.active .slide-content p {
+    transform: translateY(0);
+    opacity: 1;
+    animation: slideInFromRight 0.8s ease 0.6s forwards;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background: #F39C12;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border: 2px solid #F39C12;
+    position: relative;
+    overflow: hidden;
+    transform: translateY(20px) scale(0.9);
+    opacity: 0;
+}
+
+.carousel-slide.active .btn {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    transition-delay: 0.8s;
+    animation: bounceIn 0.8s ease 0.8s forwards;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn:hover {
+    background: #8B1A1A;
+    border-color: #FFFFFF;
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(139, 26, 26, 0.6), 0 0 20px rgba(243, 156, 18, 0.4);
+}
+
+.btn:active {
+    transform: translateY(-2px) scale(1.02);
+}
+
+/* Service Background Images */
+.slide-1 {
+    background-image: linear-gradient(rgba(139, 26, 26, 0.3), rgba(139, 26, 26, 0.3)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600"><rect fill="%23F8E7D8" width="1200" height="600"/><text x="50%25" y="50%25" font-size="60" fill="%236B1010" text-anchor="middle" dominant-baseline="middle">Corporate Events</text></svg>');
+}
+
+.slide-2 {
+    background-image: linear-gradient(rgba(139, 26, 26, 0.3), rgba(139, 26, 26, 0.3)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600"><rect fill="%23F8E7D8" width="1200" height="600"/><text x="50%25" y="50%25" font-size="60" fill="%236B1010" text-anchor="middle" dominant-baseline="middle">Wedding Catering</text></svg>');
+}
+
+.slide-3 {
+    background-image: linear-gradient(rgba(139, 26, 26, 0.3), rgba(139, 26, 26, 0.3)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600"><rect fill="%23F8E7D8" width="1200" height="600"/><text x="50%25" y="50%25" font-size="60" fill="%236B1010" text-anchor="middle" dominant-baseline="middle">Private Parties</text></svg>');
+}
+
+.slide-4 {
+    background-image: linear-gradient(rgba(139, 26, 26, 0.3), rgba(139, 26, 26, 0.3)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600"><rect fill="%23F8E7D8" width="1200" height="600"/><text x="50%25" y="50%25" font-size="60" fill="%236B1010" text-anchor="middle" dominant-baseline="middle">Buffet Service</text></svg>');
+}
+
+/* Carousel Controls */
+.carousel-controls {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 10;
+    padding: 10px;
+    background: rgba(139, 26, 26, 0.3);
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    border: 2px solid rgba(255,255,255,0.8);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.carousel-dot::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: #F39C12;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s, height 0.4s;
+}
+
+.carousel-dot.active {
+    background: #F39C12;
+    border-color: #F39C12;
+    transform: scale(1.4);
+    box-shadow: 0 0 15px rgba(243, 156, 18, 0.8);
+}
+
+.carousel-dot.active::before {
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-dot:hover {
+    background: #F39C12;
+    transform: scale(1.3);
+    border-color: #FFFFFF;
+    box-shadow: 0 0 10px rgba(243, 156, 18, 0.6);
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(139, 26, 26, 0.7);
+    color: white;
+    border: 2px solid #F39C12;
+    font-size: 2rem;
+    padding: 15px 20px;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    line-height: 1;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.carousel-arrow::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(243, 156, 18, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s, height 0.4s;
+    z-index: -1;
+}
+
+.carousel-arrow:hover::before {
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-arrow:hover {
+    background: rgba(139, 26, 26, 0.95);
+    border-color: #FFFFFF;
+    transform: translateY(-50%) scale(1.15);
+    box-shadow: 0 6px 20px rgba(243, 156, 18, 0.5), 0 0 25px rgba(139, 26, 26, 0.6);
+}
+
+.carousel-arrow:active {
+    transform: translateY(-50%) scale(1.05);
+}
+
+.carousel-arrow.prev {
+    left: 20px;
+    animation: slideInLeft 0.6s ease;
+}
+
+.carousel-arrow.next {
+    right: 20px;
+    animation: slideInRight 0.6s ease;
+}
+
+@keyframes slideInLeft {
+    from {
+        left: -100px;
+        opacity: 0;
+    }
+    to {
+        left: 20px;
+        opacity: 1;
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        right: -100px;
+        opacity: 0;
+    }
+    to {
+        right: 20px;
+        opacity: 1;
+    }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) translateY(20px);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1) translateY(-5px);
+    }
+    70% {
+        transform: scale(0.9) translateY(2px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .slide-content h2 {
+        font-size: 2rem;
+    }
+
+    .slide-content p {
+        font-size: 1rem;
+    }
+
+    .hero {
+        height: 500px;
+    }
+
+    .carousel-arrow {
+        font-size: 1.5rem;
+        padding: 10px 15px;
+    }
+
+    .carousel-arrow.prev {
+        left: 10px;
+    }
+
+    .carousel-arrow.next {
+        right: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .slide-content h2 {
+        font-size: 1.5rem;
+    }
+    
+    .carousel-dot {
+        width: 12px;
+        height: 12px;
+    }
+    
+    .carousel-controls {
+        gap: 8px;
+        padding: 8px;
+    }
+}
+
+/* Progress bar animation */
+.carousel-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: #F39C12;
+    z-index: 15;
+    transition: width 0.3s linear;
+    box-shadow: 0 0 10px rgba(243, 156, 18, 0.8);
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Recent Events Section */
+.recent-events {
+    padding: 5rem 0;
+    background: linear-gradient(to bottom, #F8E7D8, #FFFFFF);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    color: #8B1A1A;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+.underline {
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(to right, #8B1A1A, #F39C12);
+    margin: 0 auto 1rem;
+    border-radius: 2px;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.event-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(139, 26, 26, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.event-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(139, 26, 26, 0.2);
+}
+
+.event-image {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+}
+
+.event-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.event-card:hover .event-image img {
+    transform: scale(1.1);
+}
+
+.event-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.event-content h3 {
+    font-size: 1.4rem;
+    color: #8B1A1A;
+    margin-bottom: 0.75rem;
+    font-weight: bold;
+}
+
+.event-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.stars {
+    color: #F39C12;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.rating-value {
+    font-weight: bold;
+    color: #8B1A1A;
+    font-size: 1rem;
+}
+
+.event-feedback {
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    font-style: italic;
+    flex-grow: 1;
+}
+
+.event-client {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid #F8E7D8;
+    margin-top: auto;
+}
+
+.event-client strong {
+    color: #8B1A1A;
+    font-size: 0.95rem;
+}
+
+.event-date {
+    color: #999;
+    font-size: 0.85rem;
+}
+
+/* Footer */
+.footer {
+    background: #8B1A1A;
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 3rem;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* Responsive for Recent Events */
+@media (max-width: 768px) {
+    .recent-events {
+        padding: 3rem 0;
+    }
+
+    .section-header h2 {
+        font-size: 2rem;
+    }
+
+    .events-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .event-image {
+        height: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 1rem;
+    }
+
+    .section-header h2 {
+        font-size: 1.75rem;
+    }
+
+    .event-content {
+        padding: 1rem;
+    }
+
+    .event-content h3 {
+        font-size: 1.2rem;
+    }
+}
+
