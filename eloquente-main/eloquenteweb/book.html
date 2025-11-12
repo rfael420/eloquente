@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Event - Eloquente Catering Services</title>
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/book.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <nav>
+            <a href="home.html" class="logo">Eloquente Catering</a>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="book.html">Book</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="book-hero">
+        <div class="hero-content">
+            <h1>Book Your Event</h1>
+            <p class="hero-subtitle">Find the perfect catering package for your special occasion</p>
+        </div>
+    </section>
+
+    <!-- Booking Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tell Us About Your Event</h2>
+                <div class="underline"></div>
+                <p class="section-subtitle">Enter your budget and number of guests to see available packages</p>
+            </div>
+
+            <div class="filter-form-wrapper">
+                <form class="filter-form" id="filterForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pax">Number of Guests (PAX) *</label>
+                            <input type="number" id="pax" name="pax" min="10" max="1000" step="5" required placeholder="Enter number of guests" value="50">
+                            <span class="input-hint">Minimum: 10 guests | Maximum: 1000 guests</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="budget">Budget (₱) *</label>
+                            <input type="number" id="budget" name="budget" min="5000" step="1000" required placeholder="Enter your budget" value="40000">
+                            <span class="input-hint">Minimum: ₱5,000 | Budget adjusts with guest count</span>
+                        </div>
+                    </div>
+                    
+                    <div class="estimated-cost" id="estimatedCost" style="display: none;">
+                        <p><strong>Estimated Cost Range:</strong> <span id="costRange"></span></p>
+                    </div>
+
+                    <div class="budget-info">
+                        <p class="budget-note">
+                            <span class="info-icon">💡</span>
+                            <strong>Note:</strong> Budget will automatically adjust based on the number of guests. 
+                            Average cost per person: ₱500 - ₱2,000 depending on package selection.
+                        </p>
+                    </div>
+
+                    <button type="submit" class="btn-filter">Search Packages</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Display Section -->
+    <section class="packages-section" id="packagesSection">
+        <div class="container">
+            <div id="packagesContainer" class="packages-container">
+                <div class="no-packages-message" id="noPackagesMessage" style="display: none;">
+                    <div class="message-icon">📦</div>
+                    <h3>No Packages Available</h3>
+                    <p>We couldn't find any packages that fit within your budget for the number of guests specified.</p>
+                    <p class="suggestion">Please try adjusting your budget or number of guests, or <a href="contact.html">contact us</a> for custom pricing.</p>
+                    <div class="suggestions">
+                        <p><strong>Suggestions:</strong></p>
+                        <ul>
+                            <li>Increase your budget to see more options</li>
+                            <li>Reduce the number of guests if possible</li>
+                            <li>Contact us for personalized quotes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="packagesGrid" class="packages-grid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customization Modal -->
+    <div class="customize-modal" id="customizeModal">
+        <div class="modal-overlay" onclick="closeCustomizeModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalPackageName">Customize Package</h2>
+                <button class="modal-close" onclick="closeCustomizeModal()">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="customize-summary">
+                    <div class="summary-item">
+                        <span>Package:</span>
+                        <strong id="summaryPackageName">-</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Guests:</span>
+                        <strong id="summaryPax">-</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Budget:</span>
+                        <strong id="summaryBudget">₱0</strong>
+                    </div>
+                    <div class="summary-item total-cost">
+                        <span>Total Cost:</span>
+                        <strong id="summaryTotalCost">₱0</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Remaining:</span>
+                        <strong id="summaryRemaining" class="remaining-budget">₱0</strong>
+                    </div>
+                </div>
+
+                <div class="customize-categories" id="customizeCategories">
+                    <!-- Categories will be dynamically generated -->
+                </div>
+
+                <div class="customize-actions">
+                    <button class="btn-reset" onclick="resetCustomization()">Reset</button>
+                    <button class="btn-save" onclick="saveCustomization()">Save Customization</button>
+                    <button class="btn-book-custom" onclick="bookCustomizedPackage()">Book Customized Package</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Form Modal -->
+    <div class="booking-modal" id="bookingModal">
+        <div class="modal-overlay" onclick="closeBookingModal()"></div>
+        <div class="modal-content booking-modal-content">
+            <div class="modal-header">
+                <h2>Complete Your Booking</h2>
+                <button class="modal-close" onclick="closeBookingModal()">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Step 1: Customer Information -->
+                <div class="booking-step" id="step1">
+                    <h3>Step 1: Your Information</h3>
+                    <form id="bookingForm" class="booking-form">
+                        <div class="form-group">
+                            <label for="customerName">Full Name *</label>
+                            <input type="text" id="customerName" name="customerName" required placeholder="Your full name">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerEmail">Email Address *</label>
+                                <input type="email" id="customerEmail" name="customerEmail" required placeholder="your.email@example.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="customerPhone">Phone Number *</label>
+                                <input type="tel" id="customerPhone" name="customerPhone" required placeholder="+63 XXX XXX XXXX">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="eventLocation">Event Location *</label>
+                            <input type="text" id="eventLocation" name="eventLocation" required placeholder="Enter event address">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="eventDate">Event Date *</label>
+                            <input type="date" id="eventDate" name="eventDate" required>
+                            <span class="input-hint">Select your preferred event date</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="eventTime">Event Time</label>
+                            <input type="time" id="eventTime" name="eventTime" placeholder="Event start time">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="specialRequests">Special Requests or Notes</label>
+                            <textarea id="specialRequests" name="specialRequests" rows="3" placeholder="Any special requirements or notes..."></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn-back" onclick="closeBookingModal()">Cancel</button>
+                            <button type="button" class="btn-next" onclick="proceedToPayment()">Continue to Payment</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 2: Payment -->
+                <div class="booking-step" id="step2" style="display: none;">
+                    <h3>Step 2: Payment & Confirmation</h3>
+                    
+                    <div class="package-breakdown">
+                        <h4>Package Breakdown</h4>
+                        <div id="breakdownContent"></div>
+                    </div>
+                    
+                    <div class="payment-section">
+                        <h4>Payment Method</h4>
+                        <div class="payment-methods">
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="bank-transfer" checked>
+                                <span>Bank Transfer</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="gcash">
+                                <span>GCash</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="paymaya">
+                                <span>PayMaya</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="cash">
+                                <span>Cash on Event Day</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="down-payment-section">
+                        <div class="down-payment-info">
+                            <p><strong>Down Payment Required:</strong> <span id="downPaymentAmount">₱0</span></p>
+                            <p class="down-payment-note">A down payment is required to secure your reservation. The remaining balance will be due on the event day.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-back" onclick="backToStep1()">Back</button>
+                        <button type="button" class="btn-confirm" onclick="confirmBooking()">Confirm & Reserve</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Confirmation Modal -->
+    <div class="confirmation-modal" id="confirmationModal">
+        <div class="modal-overlay" onclick="closeConfirmationModal()"></div>
+        <div class="confirmation-content">
+            <div class="confirmation-header">
+                <h3 id="confirmationTitle">Confirm Action</h3>
+            </div>
+            <div class="confirmation-body">
+                <p id="confirmationMessage"></p>
+            </div>
+            <div class="confirmation-actions">
+                <button class="btn-cancel" onclick="closeConfirmationModal(false)">Cancel</button>
+                <button class="btn-confirm-action" onclick="closeConfirmationModal(true)">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Eloquente Catering Services. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/book.js"></script>
+</body>
+</html>
+

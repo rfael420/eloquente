@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Eloquente Catering</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Eloquente Catering Services - Analytics & Insights</p>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Revenue</div>
+                <div class="stat-value" id="totalRevenue">₱0</div>
+                <div class="stat-change" id="revenueChange">+0% from last month</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Bookings</div>
+                <div class="stat-value" id="totalBookings">0</div>
+                <div class="stat-change" id="bookingsChange">+0 from last month</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Average Booking Value</div>
+                <div class="stat-value" id="avgBookingValue">₱0</div>
+                <div class="stat-change" id="avgValueChange">+0% from last month</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Active Events</div>
+                <div class="stat-value" id="activeEvents">0</div>
+                <div class="stat-change">This month</div>
+            </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+            <!-- Sales Trend Chart -->
+            <div class="chart-card">
+                <h2>Sales Trend (Last 12 Months)</h2>
+                <div class="chart-container">
+                    <canvas id="salesTrendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Booking Trend Chart -->
+            <div class="chart-card">
+                <h2>Booking Trend (Last 12 Months)</h2>
+                <div class="chart-container">
+                    <canvas id="bookingTrendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Monthly Bookings Chart -->
+            <div class="chart-card">
+                <h2>Monthly Bookings Comparison</h2>
+                <div class="chart-container">
+                    <canvas id="monthlyBookingsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Budget Range Distribution -->
+            <div class="chart-card">
+                <h2>Customer Budget Range Distribution</h2>
+                <div class="chart-container">
+                    <canvas id="budgetRangeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Yearly Budget Range Chart -->
+        <div class="chart-card">
+            <h2>Budget Range Trends by Year</h2>
+            <div class="chart-container large">
+                <canvas id="yearlyBudgetChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Package Performance Chart -->
+        <div class="chart-card">
+            <h2>Package Performance</h2>
+            <div class="chart-container">
+                <canvas id="packagePerformanceChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Predictive Analytics Section -->
+        <div class="section-header">
+            <h2 style="color: #8B1A1A; font-size: 2rem; margin: 2rem 0 1rem; border-bottom: 3px solid #F39C12; padding-bottom: 0.5rem;">
+                📊 Predictive Analytics & Forecasting
+            </h2>
+            <p style="color: #666; margin-bottom: 2rem;">Forecast future trends based on historical patterns and seasonal analysis</p>
+        </div>
+
+        <!-- Seasonal Package Forecast -->
+        <div class="chart-card">
+            <h2>Seasonal Package Selection Forecast</h2>
+            <p style="color: #666; margin-bottom: 1rem; font-size: 0.9rem;">
+                Predicted package popularity by season based on historical data patterns
+            </p>
+            <div class="chart-container large">
+                <canvas id="seasonalPackageForecastChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Package Selection Forecast (Next 6 Months) -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h2>Package Selection Forecast (Next 6 Months)</h2>
+                <p style="color: #666; margin-bottom: 1rem; font-size: 0.9rem;">
+                    Predicted booking trends for each package type
+                </p>
+                <div class="chart-container large">
+                    <canvas id="packageForecastChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Seasonal Dish Selection Forecast -->
+            <div class="chart-card">
+                <h2>Seasonal Dish Selection Forecast</h2>
+                <p style="color: #666; margin-bottom: 1rem; font-size: 0.9rem;">
+                    Predicted popular dishes by season
+                </p>
+                <div class="chart-container large">
+                    <canvas id="seasonalDishForecastChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monthly Forecast Comparison -->
+        <div class="chart-card">
+            <h2>Monthly Booking & Revenue Forecast</h2>
+            <p style="color: #666; margin-bottom: 1rem; font-size: 0.9rem;">
+                Predicted bookings and revenue for the next 12 months based on seasonal patterns
+            </p>
+            <div class="chart-container large">
+                <canvas id="monthlyForecastChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Peak Season Analysis -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h2>Peak Season Analysis</h2>
+                <p style="color: #666; margin-bottom: 1rem; font-size: 0.9rem;">
+                    Historical peak periods and predicted future peaks
+                </p>
+                <div class="chart-container">
+                    <canvas id="peakSeasonChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Event Type Seasonal Forecast -->
+            <div class="chart-card">
+                <h2>Event Type Seasonal Forecast</h2>
+                <p style="color: #666; margin-bottom: 1rem; font-size: 0.9rem;">
+                    Predicted event types by season
+                </p>
+                <div class="chart-container">
+                    <canvas id="eventTypeForecastChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Bookings Table -->
+        <div class="table-card">
+            <h2>Recent Bookings</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Customer</th>
+                        <th>Package</th>
+                        <th>Guests</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="recentBookingsTable">
+                    <!-- Will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>
+
